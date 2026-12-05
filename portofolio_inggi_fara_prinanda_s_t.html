@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inggi Fara Prinanda, S.T. — Full-Stack Web Developer</title>
+    <meta name="description" content="Portofolio pribadi Inggi Fara Prinanda, S.T. — Full-Stack Web Developer di Bandung.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .soft-hero-bg {
+            background: radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.08), transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(14, 165, 233, 0.08), transparent 45%),
+                        #ffffff;
+        }
+        .modal-backdrop {
+            transition: opacity 0.2s ease;
+        }
+        .modal-content {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- ==================== 1. STICKY CLEAN WHITE NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <!-- Brand Initials & Name -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 flex items-center justify-center text-white font-extrabold text-sm tracking-wide shadow-sm group-hover:shadow-md transition">
+                        IFP
+                    </div>
+                    <div>
+                        <span class="block font-bold text-slate-900 text-sm sm:text-base leading-tight">
+                            Inggi Fara Prinanda<span class="text-emerald-600">, S.T.</span>
+                        </span>
+                        <span class="block text-xs text-slate-500 font-medium">
+                            Web Developer
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#tentang" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">Tentang</a>
+                    <a href="#pengalaman" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">Pengalaman</a>
+                    <a href="#proyek" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">Proyek</a>
+                    <a href="#keahlian" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">Keahlian</a>
+                    <a href="#kontak" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 transition">Kontak</a>
+                </nav>
+
+                <!-- Desktop CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <a href="#kontak" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition">
+                        <span>Hubungi Saya</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition">
+                        <i id="mobileMenuIcon" class="fa-solid fa-bars text-base w-5 h-5 flex items-center justify-center"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#tentang" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Tentang</a>
+            <a href="#pengalaman" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Pengalaman</a>
+            <a href="#proyek" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Proyek</a>
+            <a href="#keahlian" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Keahlian</a>
+            <a href="#kontak" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50">Kontak</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. STANDARD MODERN HERO SECTION ==================== -->
+    <section id="beranda" class="soft-hero-bg border-b border-slate-200/80 py-14 sm:py-22 lg:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left Column: Greeting, Headline, Subtitle, Bio & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Subtle Availability Badge -->
+
+                    <!-- Bold Headline & Clear Subtitle -->
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.16]">
+                            Halo, saya <span class="text-emerald-600">Inggi Fara Prinanda, S.T.</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl font-semibold text-slate-700">
+                          Full-Stack Web Developer
+                        </p>
+                    </div>
+
+                    <!-- Brief Bio -->
+                    <p class="text-slate-600 text-base sm:text-[17px] leading-relaxed max-w-2xl">
+                        Full-Stack Web Developer yang berfokus pada perancangan, pengembangan, dan pengelolaan aplikasi web, sistem informasi terintegrasi, optimalisasi database, integrasi API, serta pembangunan infrastruktur IT untuk mendukung efisiensi dan transformasi digital organisasi.
+                    </p>
+
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#proyek" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow transition">
+                            <span>Lihat Proyek</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#kontak" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm sm:text-base transition">
+                            <i class="fa-regular fa-envelope text-emerald-600"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Clean Profile Card / Photo Avatar -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg shadow-slate-200/50 p-6 sm:p-8">
+                        <div class="flex flex-col items-center text-center">
+                            <!-- Profile Photo Avatar -->
+                            <div class="relative mb-5">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-emerald-600 via-teal-500 to-sky-500 p-1 shadow-md">
+                                    <img
+                                        src="img/1.jpeg"
+                                        alt="Foto Profil Inggi Fara Prinanda, S.T."
+                                        class="w-full h-full rounded-full object-cover object-top bg-white"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                    >
+                                    <div class="w-full h-full rounded-full bg-white hidden flex-col items-center justify-center">
+                                        <span class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-emerald-600 to-sky-600 bg-clip-text text-transparent">
+                                            IFP
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs border-2 border-white shadow-xs" title="Terverifikasi">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                            </div>
+
+                            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                                Inggi Fara Prinanda, S.T.
+                            </h2>
+                            <p class="text-sm text-slate-500 font-medium mt-0.5">
+                                Pengelola Sistem Informasi — RSUD Bedas Tegalluar
+                            </p>
+                        </div>
+
+                        <!-- Quick Highlights List -->
+                        <div class="mt-6 pt-6 border-t border-slate-100 space-y-3.5">
+                            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Domisili</p>
+                                    <p class="text-sm font-bold text-slate-800">Bandung, Jawa Barat</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-laptop-medical text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Fokus Utama</p>
+                                    <p class="text-sm font-bold text-slate-800"> Web Dev &amp; Otomasi</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-briefcase text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Rekam Jejak</p>
+                                    <p class="text-sm font-bold text-slate-800">Pengalaman sejak 2019</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. TENTANG SAYA (ABOUT) SECTION ==================== -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Tentang Saya</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                    Menggabungkan Keandalan Sistem Klinis dengan Solusi Web Modern
+                </h2>
+            </div>
+
+            <!-- 2-Column Summary + Key Highlights/Stats Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left: Narrative Summary -->
+                <div class="lg:col-span-6 space-y-4 text-slate-600 text-base leading-relaxed">
+                    <p>
+                        Saya adalah lulusan Sarjana Teknik (<strong class="font-semibold text-slate-900">S.T.</strong>) yang berkarier sebagai <strong class="font-semibold text-slate-900">Pengelola Sistem Informasi</strong> sekaligus <strong class="font-semibold text-slate-900">Full-Stack Web Developer</strong>. Saat ini saya berperan aktif dalam menjaga kelancaran operasional digital di <strong class="font-semibold text-slate-900">RSUD Bedas Tegalluar, Bandung</strong>.
+                    </p>
+                    <p>
+                        Keseharian saya mencakup pengelolaan modul inti Sistem Informasi Manajemen Rumah Sakit (SIMRS), memastikan kesesuaian pertukaran data dengan platform kesehatan nasional (<strong class="font-semibold text-slate-900">SATUSEHAT, BPJS Kesehatan, dan INA-CBGs</strong>), serta membangun aplikasi internal berbasis web untuk mempercepat alur kerja medis dan administrasi.
+                    </p>
+                </div>
+
+                <!-- Right: Key Highlights / Stats Cards -->
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-300 transition">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-hospital"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Sistem RSUD &amp; Web Apps</h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Pengelolaan SIMRS menyeluruh serta pengembangan berbagai aplikasi web internal (ticketing, billing tindakan, aset, hingga kinerja pegawai).
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-sky-300 transition">
+                        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg mb-4">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900">Integrasi Kesehatan Nasional</h3>
+                        <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                            Dukungan teknis dan sinkronisasi data bridging BPJS Kesehatan (VClaim/Antrean), platform SATUSEHAT Kemenkes, dan INA-CBGs.
+                        </p>
+                    </div>
+                        <div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. PENGALAMAN KERJA (WORK EXPERIENCE) ==================== -->
+    <section id="pengalaman" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Karier &amp; Riwayat</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                    Pengalaman Kerja
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Pengalaman profesional di bidang sistem informasi rumah sakit, desain web, operasional acara, dan logistik.
+                </p>
+            </div>
+
+            <!-- Classic Vertical Timeline -->
+            <div class="relative border-l-2 border-emerald-200 ml-3 sm:ml-6 space-y-8">
+                
+                <!-- Experience 1 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-emerald-600 ring-4 ring-slate-50"></span>
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                <i class="fa-regular fa-calendar"></i> Februari 2024 – Sekarang
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">
+                                <i class="fa-solid fa-location-dot text-emerald-600 mr-1"></i>Bandung
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Pengelola Sistem Informasi</h3>
+                        <p class="text-sm font-semibold text-emerald-700 mb-3">RSUD Bedas Tegalluar</p>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            Bertanggung jawab atas operasional harian, pemeliharaan, pembaruan, dan troubleshooting SIMRS (modul rawat jalan, rawat inap, laboratorium, farmasi, dan keuangan), menyelenggarakan pelatihan staf rumah sakit, serta mendukung integrasi sistem dengan SATUSEHAT, INA-CBGs, dan BPJS Kesehatan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-50"></span>
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                                <i class="fa-regular fa-calendar"></i> Maret 2023 – Mei 2024
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">
+                                <i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>Bandung
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Divisi Tim Operasional</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-3">Gamma Event Organizer</p>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            Mengelola manajemen alur pengunjung, pengawasan kontrol pintu masuk dan keluar, proses registrasi peserta, serta koordinasi layanan informasi selama berlangsungnya acara.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience 3 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-50"></span>
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                                <i class="fa-regular fa-calendar"></i> Juni 2022 – Desember 2022
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">
+                                <i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>Kediri
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Staff Transportasi</h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-3">Anteraja (Triputra Group)</p>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            Mengawasi pemilihan moda transportasi pengiriman, penjadwalan serta pelacakan armada distribusi, manajemen inventaris, dan kelancaran operasional gudang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experience 4 -->
+                <div class="relative pl-7 sm:pl-10">
+                    <span class="absolute -left-[9px] top-6 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-50"></span>
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-md transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                                <i class="fa-regular fa-calendar"></i> Maret 2019 – Januari 2021
+                            </span>
+                            <span class="text-xs font-medium text-slate-500">
+                                <i class="fa-solid fa-location-dot text-slate-400 mr-1"></i>Bandung
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">Website Design Specialist <span class="text-sm font-normal text-slate-500">(Penelitian Tugas Akhir)</span></h3>
+                        <p class="text-sm font-semibold text-slate-700 mb-3">Pradipa Grosir</p>
+                        <p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            Merancang tata letak visual website yang ramah pengguna, mengonversi desain antarmuka ke kode HTML &amp; CSS, serta memberikan dukungan administrasi dan analisis data operasional.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PROYEK UNGGULAN (FEATURED PROJECTS) ==================== -->
+    <section id="proyek" class="py-16 sm:py-24 bg-white border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Filter Tabs -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Portofolio Karya</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                        Proyek Unggulan
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1.5">
+                        Kumpulan sistem informasi, aplikasi web, dan perencanaan infrastruktur yang telah dikembangkan dan diimplementasikan.
+                    </p>
+                </div>
+
+                <!-- Clean Category Filter Tabs -->
+                <div id="projectFilters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-2xs transition">
+                        Semua
+                    </button>
+                    <button data-filter="rumahsakit" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Sistem Rumah Sakit
+                    </button>
+                    <button data-filter="webcms" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Web &amp; CMS
+                    </button>
+                    <button data-filter="otomasi" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Otomasi &amp; Infrastruktur
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. KEAHLIAN (SKILLS) SECTION ==================== -->
+    <section id="keahlian" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Kompetensi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                    Keahlian &amp; Teknologi
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2">
+                    Teknologi dan standar yang saya gunakan untuk merancang, mengintegrasikan, dan memelihara sistem.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Web Development -->
+                <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Web Development</h3>
+                            <p class="text-xs text-slate-500">Pengembangan Aplikasi Web Full-Stack</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">PHP</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">MySQL</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">HTML5</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">CSS3</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">JavaScript</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Bootstrap 5</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Chart.js</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Healthcare & Hospital IT -->
+                <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Healthcare &amp; Hospital IT</h3>
+                            <p class="text-xs text-slate-500">Sistem Informasi &amp; Interoperabilitas Kesehatan</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">Manajemen SIMRS</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">Integrasi BPJS</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">SATUSEHAT</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">INA-CBGs</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/70">Client-Side PDF Processing</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Otomasi & Integrasi -->
+                <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Otomasi &amp; Integrasi</h3>
+                            <p class="text-xs text-slate-500">Efisiensi Alur Kerja &amp; Komunikasi API</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Google Apps Script</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Google Sheets Automation</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Fonnte WhatsApp API</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">REST API</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Infrastruktur & Sistem -->
+                <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-2xs">
+                    <div class="flex items-center gap-3.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Infrastruktur &amp; Sistem</h3>
+                            <p class="text-xs text-slate-500">Server Enterprise, Deployment &amp; Keandalan</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Windows/Linux Server</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">HPE ProLiant Gen11</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Backup &amp; DRP</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">XAMPP</span>
+                        <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">Git/GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. KONTAK (CONTACT) SECTION ==================== -->
+    <section id="kontak" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column: Contact Details with Copy-to-Clipboard -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-600">Kontak</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                            Mari Berdiskusi &amp; Berkolaborasi
+                        </h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                            Silakan hubungi saya untuk diskusi seputar pengembangan aplikasi web, pengelolaan &amp; integrasi SIMRS, otomasi alur kerja, maupun perencanaan infrastruktur IT.
+                        </p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <!-- Lokasi -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500">Lokasi</p>
+                                <p class="text-sm font-bold text-slate-900">Bandung, Jawa Barat</p>
+                            </div>
+                        </div>
+
+                        <!-- Email with Copy Button -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-slate-500">Email</p>
+                                    <p class="text-sm font-bold text-slate-900 truncate">inggifarap@gmail.com</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyText('inggifarap@gmail.com', 'Alamat email berhasil disalin!')" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-xs font-semibold shrink-0 transition cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+
+                        <!-- WhatsApp with Copy Button -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-slate-500">WhatsApp</p>
+                                    <p class="text-sm font-bold text-slate-900 truncate">+62 838-2115-6879</p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyText('+62 812-2000-0000', 'Nomor WhatsApp berhasil disalin!')" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 text-xs font-semibold shrink-0 transition cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i>Salin
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Standard Clean Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contactForm" class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/90 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="nameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Nama</label>
+                                <input type="text" id="nameInput" required placeholder="Nama lengkap Anda" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                            <div>
+                                <label for="emailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Email</label>
+                                <input type="email" id="emailInput" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subjectInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Subjek</label>
+                            <input type="text" id="subjectInput" required placeholder="Contoh: Konsultasi Pengembangan Aplikasi Web / SIMRS" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        </div>
+
+                        <div>
+                            <label for="messageInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Pesan</label>
+                            <textarea id="messageInput" rows="4" required placeholder="Tuliskan detail pesan atau kebutuhan Anda..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"></textarea>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>Kirim Pesan</span>
+                            </button>
+                            <span class="text-xs text-slate-500">Respon cepat pada hari kerja.</span>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CLEAN FOOTER WITH BACK-TO-TOP ==================== -->
+    <footer class="bg-slate-900 text-slate-300 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white font-bold text-xs">
+                    IFP
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400">
+                    &copy; 2026 <span class="text-white font-semibold">Inggi Fara Prinanda, S.T.</span> Hak Cipta Dilindungi.
+                </p>
+            </div>
+
+            <a href="#beranda" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                <span>Kembali ke Atas</span>
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="relative w-full max-w-2xl rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden modal-content max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-4 p-6 border-b border-slate-100 bg-slate-50/80">
+                <div>
+                    <span id="modalCategory" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
+                        Kategori
+                    </span>
+                    <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                        Judul Proyek
+                    </h3>
+                    <p id="modalSubtitle" class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5">
+                        Subjudul
+                    </p>
+                </div>
+                <button id="closeModalBtn" aria-label="Tutup Modal" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-base w-5 h-5 flex items-center justify-center"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto space-y-5 text-sm sm:text-[15px]">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Ringkasan Proyek</h4>
+                    <p id="modalDesc" class="text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fitur &amp; Ruang Lingkup Utama</h4>
+                    <ul id="modalFeatures" class="space-y-2 text-slate-700"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Teknologi &amp; Perangkat</h4>
+                    <div id="modalTech" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex items-center justify-between">
+                <span id="modalStatus" class="text-xs font-semibold text-emerald-700">
+                    <i class="fa-solid fa-circle-check mr-1"></i>Implementasi Produksi
+                </span>
+                <button id="closeModalFooterBtn" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-900 text-white shadow-xl text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toastMessage">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Data Proyek Unggulan
+        const projects = [
+            {
+                id: 'simantap',
+                title: 'SIMANTAP',
+                subtitle: 'Sistem Monitoring dan Tindak Lanjut Perbaikan',
+                category: 'rumahsakit',
+                categoryLabel: 'Sistem Rumah Sakit',
+                icon: 'fa-screwdriver-wrench',
+                bannerGradient: 'from-emerald-500 to-teal-600',
+                mockupLabel: 'Ticketing IT & IPSRS • Live Monitor',
+                shortDesc: 'Platform ticketing fasilitas rumah sakit & IT/IPSRS dengan monitoring publik real-time dan notifikasi WhatsApp dua arah (Fonnte API).',
+                fullDesc: 'SIMANTAP dibangun untuk mempermudah pelaporan kerusakan fasilitas medis, non-medis, maupun perangkat IT di lingkungan rumah sakit. Setiap laporan terpantau secara transparan melalui layar monitoring publik dan terhubung langsung ke WhatsApp teknisi serta pelapor.',
+                features: [
+                    'Form pelaporan tiket perbaikan berbasis unit/ruangan rumah sakit yang cepat dan mudah digunakan.',
+                    'Tampilan layar monitoring publik real-time untuk memantau antrean dan status tindak lanjut perbaikan.',
+                    'Notifikasi WhatsApp dua arah otomatis menggunakan Fonnte API saat tiket dibuat, diproses, maupun selesai.',
+                    'Rekapitulasi riwayat pemeliharaan fasilitas untuk evaluasi kinerja unit IT dan IPSRS.'
+                ],
+                tech: ['PHP', 'MySQL', 'Bootstrap 5', 'Fonnte WhatsApp API'],
+                status: 'Implementasi Operasional Rumah Sakit'
+            },
+            {
+                id: 'gabungpdf',
+                title: 'GabungPDF',
+                subtitle: 'JKN Drive Claim Bundler',
+                category: 'otomasi',
+                categoryLabel: 'Otomasi & Infrastruktur',
+                icon: 'fa-file-pdf',
+                bannerGradient: 'from-amber-500 to-orange-600',
+                mockupLabel: '100% Client-Side • Offline Capable',
+                shortDesc: 'Aplikasi web client-side offline-capable untuk menggabungkan, mengurutkan (SortableJS), memutar, dan mengompresi dokumen PDF klaim JKN secara lokal tanpa unggah ke server eksternal.',
+                fullDesc: 'GabungPDF dirancang khusus untuk membantu tim casemix dan verifikator klaim JKN menyusun berkas klaim pasien secara cepat. Seluruh proses manipulasi dokumen berjalan 100% di browser pengguna (client-side) tanpa mengunggah file ke server luar sehingga kerahasiaan data rekam medis pasien terjaga sepenuhnya.',
+                features: [
+                    'Pemrosesan dokumen 100% secara lokal di browser (tanpa unggah ke server eksternal) dan dapat berjalan offline.',
+                    'Penggabungan berbagai file PDF klaim JKN dengan pengurutan halaman drag-and-drop via SortableJS.',
+                    'Rotasi orientasi halaman individual dan kompresi ukuran file PDF dengan pengaturan DPI.',
+                    'Pratinjau halaman dokumen secara langsung sebelum berkas akhir diunduh.'
+                ],
+                tech: ['JavaScript', 'pdf-lib', 'pdf.js', 'SortableJS', 'Tailwind CSS'],
+                status: 'Privasi Tinggi • Zero Server Upload'
+            },
+            {
+                id: 'sitindak-siat',
+                title: 'SITINDAK & SIAT RSUD',
+                subtitle: 'Sistem Tindakan Dokter, Billing & Manajemen Aset',
+                category: 'rumahsakit',
+                categoryLabel: 'Sistem Rumah Sakit',
+                icon: 'fa-stethoscope',
+                bannerGradient: 'from-sky-500 to-blue-600',
+                mockupLabel: 'Billing Tindakan & Inventaris Aset',
+                shortDesc: 'Sistem Informasi Tindakan Dokter & Billing (SITINDAK) serta Sistem Informasi Aset (SIAT) untuk mendukung operasional dan pencatatan di RSUD Bedas Tegalluar.',
+                fullDesc: 'Dua sistem informasi internal yang saling melengkapi operasional RSUD Bedas Tegalluar: SITINDAK untuk mencatat tindakan medis dokter beserta perhitungan billing jasa pelayanan, serta SIAT untuk pendataan dan pelacakan inventaris aset rumah sakit.',
+                features: [
+                    'Pencatatan tindakan medis dokter per unit layanan secara terstruktur dan akurat.',
+                    'Perhitungan otomatis rincian billing tindakan serta dashboard grafik analitik (Chart.js).',
+                    'Pendataan aset bergerak dan tidak bergerak berdasarkan ruangan, kondisi, dan tahun perolehan.',
+                    'Pencetakan laporan rekapitulasi tindakan dan Kartu Inventaris Ruangan (KIR).'
+                ],
+                tech: ['PHP', 'MySQL', 'Tailwind CSS', 'Bootstrap 5', 'Chart.js'],
+                status: 'Implementasi Internal RSUD Bedas Tegalluar'
+            },
+            {
+                id: 'logbook-worklist',
+                title: 'Logbook Non-ASN & Worklist IT RSUD',
+                subtitle: 'Evaluasi Kinerja Pegawai & Digital Signage Informasi',
+                category: 'rumahsakit',
+                categoryLabel: 'Sistem Rumah Sakit',
+                icon: 'fa-clipboard-check',
+                bannerGradient: 'from-teal-500 to-emerald-600',
+                mockupLabel: 'Kinerja SDM • Worklist IT • TV Signage',
+                shortDesc: 'Aplikasi evaluasi kinerja pegawai Non-ASN, manajemen worklist tim IT, serta tampilan digital signage TV Informasi rumah sakit.',
+                fullDesc: 'Ekosistem aplikasi internal untuk mendigitalisasi pelaporan aktivitas harian pegawai Non-ASN, mengatur pembagian tugas (worklist) harian tim IT rumah sakit, serta menampilkan informasi layanan dan jadwal secara dinamis pada layar TV Informasi publik.',
+                features: [
+                    'Pencatatan logbook aktivitas harian pegawai Non-ASN lengkap dengan alur verifikasi atasan.',
+                    'Manajemen daftar pekerjaan (worklist) dan prioritas penanganan tugas tim IT rumah sakit.',
+                    'Tampilan digital signage TV Informasi rumah sakit yang informatif dan mudah diperbarui.',
+                    'Rekapitulasi laporan evaluasi kinerja bulanan siap cetak.'
+                ],
+                tech: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap 5'],
+                status: 'Digunakan Aktif di RSUD Bedas Tegalluar'
+            },
+            {
+                id: 'corporate-cms',
+                title: 'Corporate Profile CMS',
+                subtitle: 'PT. Satria Padjadjaran Jaya',
+                category: 'webcms',
+                categoryLabel: 'Web & CMS',
+                icon: 'fa-globe',
+                bannerGradient: 'from-indigo-500 to-sky-600',
+                mockupLabel: 'Bilingual ID/EN • Custom Admin Panel',
+                shortDesc: 'CMS profil perusahaan berbasis PHP & MySQL dengan dukungan dwibahasa (Indonesia/Inggris), manajemen logo klien, dan publikasi berita.',
+                fullDesc: 'Website profil perusahaan profesional yang dilengkapi Content Management System (CMS) kustom untuk memudahkan tim perusahaan memperbarui konten layanan, portofolio mitra, dan artikel berita dalam dua bahasa secara mandiri.',
+                features: [
+                    'Dukungan penuh konten dwibahasa (Bahasa Indonesia & Bahasa Inggris).',
+                    'Panel admin untuk mengelola profil perusahaan, layanan, galeri logo klien, dan publikasi berita.',
+                    'Desain antarmuka responsif dan bersih berbasis Tailwind CSS untuk akses optimal di berbagai perangkat.',
+                    'Struktur halaman yang teroptimasi untuk kemudahan pencarian informasi oleh calon mitra.'
+                ],
+                tech: ['PHP', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+                status: 'Website Korporasi Produksi'
+            },
+            
+        ];
+
+        // Render Project Cards
+        const projectsGrid = document.getElementById('projectsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const list = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            list.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-xl hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+
+                const techPills = project.tech.map(t =>
+                    `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700">${t}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Clean Visual Mockup Header -->
+                        <div class="relative h-36 bg-gradient-to-br ${project.bannerGradient} p-5 flex flex-col justify-between text-white overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/20 backdrop-blur-xs">
+                                    ${project.categoryLabel}
+                                </span>
+                                <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center">
+                                    <i class="fa-solid ${project.icon} text-sm"></i>
+                                </div>
+                            </div>
+                            <!-- Mini UI Window Mockup Bar -->
+                            <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-xl px-3.5 py-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/60"></span>
+                                <span class="text-[11px] font-medium text-white/95 truncate">${project.mockupLabel}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs font-semibold text-emerald-700 mt-0.5 mb-3">
+                                ${project.subtitle}
+                            </p>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                ${project.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer: Tech Stack Pills & Detail Link -->
+                    <div class="px-6 pb-6 pt-2 space-y-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${techPills}
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-emerald-600">
+                            <span>Lihat Detail Proyek</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openModal(project));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(project);
+                    }
+                });
+
+                projectsGrid.appendChild(card);
+            });
+        }
+
+        // Category Filter Tabs
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-emerald-600', 'text-white', 'shadow-2xs');
+                    b.classList.add('bg-slate-100', 'text-slate-700');
+                });
+                btn.classList.remove('bg-slate-100', 'text-slate-700');
+                btn.classList.add('bg-emerald-600', 'text-white', 'shadow-2xs');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // Interactive Project Detail Modal
+        const modal = document.getElementById('projectModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const closeModalFooterBtn = document.getElementById('closeModalFooterBtn');
+
+        function openModal(project) {
+            document.getElementById('modalCategory').textContent = project.categoryLabel;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalSubtitle').textContent = project.subtitle;
+            document.getElementById('modalDesc').textContent = project.fullDesc;
+            document.getElementById('modalStatus').innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i>${project.status}`;
+
+            document.getElementById('modalFeatures').innerHTML = project.features.map(f => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 text-xs shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalTech').innerHTML = project.tech.map(t => `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800">${t}</span>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalFooterBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuIcon.classList.toggle('fa-bars', isHidden);
+            mobileMenuIcon.classList.toggle('fa-xmark', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.add('fa-bars');
+                mobileMenuIcon.classList.remove('fa-xmark');
+            });
+        });
+
+        // Toast Notification & Copy-to-Clipboard
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        function copyText(text, successMsg) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Gagal menyalin teks.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Contact Form Feedback
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const senderName = document.getElementById('nameInput').value.trim();
+            showToast(`Terima kasih ${senderName}! Pesan Anda telah terkirim.`);
+            this.reset();
+        });
+
+        // Initialize Projects
+        renderProjects('all');
+    </script>
+</body>
+</html>
